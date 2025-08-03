@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <title>HAM Real Estate</title>
+<style>  
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  background-color: #f9f9f9;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #00427b;
+  color: white;
+}
+.logo {
+  font-size: 1.8em;
+  font-weight: bold;
+}
+nav ul {
+  display: flex;
+  gap: 20px;
+}
+nav ul li a {
+  color: white;
+  text-decoration: none;
+}
+.hero {
+  background: url('hero.jpg') center/cover no-repeat;
+  padding: 100px 20px;
+  text-align: center;
+  color: white;
+  background-color: #00427b;
+}
+.hero h1 {
+  font-size: 2.5em;
+}
+.hero p {
+  font-size: 1.2em;
+  margin: 10px 0;
+}
+.cta {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 24px;
+  background-color: #ff8800;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 40px 20px;
+  background-color: white;
+}
+.feature {
+  flex: 1;
+  min-width: 250px;
+  background-color: #efefef;
+  padding: 20px;
+  border-radius: 8px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #00427b;
+  color: white;
+}
+
+</style>
+
+</head>
+<body>
+  <header>
+    <div class="logo">HAM</div>
+    <nav>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="">Listings</a></li>
+<li>
+          <div id="contact-support-header" style="display:inline-block; cursor:pointer;">
+            <a href="#" style="color:white; text-decoration:none;">Contact</a>
+            <div id="contact-options-header" style="display:none; position:fixed; left:50%; top:80px; transform:translateX(-50%); background:#fff; border:1px solid #ccc; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); padding:16px; z-index:1000; min-width:220px; max-width:90vw;">
+              <h3 style="margin-bottom:10px; font-size:1em; color:#00427b;">Contact via:</h3>
+              <button onclick="window.open('https://wa.me/+256709339723','_blank')" style="display:block; width:100%; margin-bottom:8px; padding:8px; border:none; background:#25D366; color:white; border-radius:5px; cursor:pointer;">WhatsApp</button>
+              <button onclick="window.location.href='mailto:hamrealstate@gmail.com'" style="display:block; width:100%; margin-bottom:8px; padding:8px; border:none; background:#0072c6; color:white; border-radius:5px; cursor:pointer;">Email</button>
+              <button onclick="window.location.href='tel:+256709339723'" style="display:block; width:100%; padding:8px; border:none; background:#ff8800; color:white; border-radius:5px; cursor:pointer;">Phone Number</button>
+            </div>
+          </div>
+        </li>      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Find Your Dream Home with HAM</h1>
+    <p>Professional. Trustworthy. Affordable.</p>
+    <a href="#" class="cta">Browse Listings</a>
+  </section>
+
+  <section class="features">
+    <div class="feature" onclick="window.location.href='for-sale.html'">
+      <h2>🏡 Quality Homes for sale </h2>
+      <p>Explore a range of premium properties in your region.</p>
+    </div>
+     <div class="feature" onclick="window.location.href='for-rent.html'">
+         <h2>🏡 Quality Homes for rent </h2>
+      <p>Explore a range of premium properties in your region.</p>
+  
+       </div>
+     <div class="feature" onclick="window.location.href='land-sale.html'">
+      <h2>🏡 lands for sale </h2>
+      <p>Explore a range of premium properties in your region.</p>
+    </div>
+    <div class="feature" id="contact-support-feature" style="cursor:pointer;">
+      <h2>📞 contact Support</h2>
+      <p>We're always here to answer questions and guide your journey.</p>
+      <div id="contact-options-feature" style="display:none; position:fixed; left:50%; top:80px; transform:translateX(-50%); background:#fff; border:1px solid #ccc; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); padding:16px; z-index:1000; min-width:220px; max-width:90vw;">
+        <h3 style="margin-bottom:10px; font-size:1em; color:#00427b;">Contact via:</h3>
+        <button onclick="window.open('https://wa.me/+256709339723','_blank')" style="display:block; width:100%; margin-bottom:8px; padding:8px; border:none; background:#25D366; color:white; border-radius:5px; cursor:pointer;">WhatsApp</button>
+        <button onclick="window.location.href='mailto:hamrealstate@gmail.com'" style="display:block; width:100%; margin-bottom:8px; padding:8px; border:none; background:#0072c6; color:white; border-radius:5px; cursor:pointer;">Email</button>
+        <button onclick="window.location.href='tel:+256709339723'" style="display:block; width:100%; padding:8px; border:none; background:#ff8800; color:white; border-radius:5px; cursor:pointer;">Phone Number</button>
+      </div>
+    </div>
+   
+  </section>
+
+  <footer>
+    <p>&copy; 2025 HAM Real Estate. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Header contact dropdown
+    const contactSupportHeader = document.getElementById('contact-support-header');
+    const contactOptionsHeader = document.getElementById('contact-options-header');
+    contactSupportHeader.addEventListener('click', function(e) {
+      if (e.target.tagName === 'A' || e.target === contactSupportHeader) {
+        contactOptionsHeader.style.display = contactOptionsHeader.style.display === 'none' ? 'block' : 'none';
+      }
+    });
+    document.addEventListener('click', function(e) {
+      if (!contactSupportHeader.contains(e.target)) {
+        contactOptionsHeader.style.display = 'none';
+      }
+    });
+    // Feature contact dropdown
+    const contactSupportFeature = document.getElementById('contact-support-feature');
+    const contactOptionsFeature = document.getElementById('contact-options-feature');
+    contactSupportFeature.addEventListener('click', function(e) {
+      if (e.target.tagName === 'H2' || e.target.tagName === 'P' || e.target === contactSupportFeature) {
+        contactOptionsFeature.style.display = contactOptionsFeature.style.display === 'none' ? 'block' : 'none';
+      }
+    });
+    document.addEventListener('click', function(e) {
+      if (!contactSupportFeature.contains(e.target)) {
+        contactOptionsFeature.style.display = 'none';
+      }
+    });
+    // Responsive adjustment for small screens
+    function adjustContactOptions() {
+      [contactOptionsHeader, contactOptionsFeature].forEach(function(opt) {
+        if (window.innerWidth < 500) {
+          opt.style.minWidth = '90vw';
+          opt.style.left = '5vw';
+          opt.style.transform = 'none';
+        } else {
+          opt.style.minWidth = '220px';
+          opt.style.left = '50%';
+          opt.style.transform = 'translateX(-50%)';
+        }
+      });
+    }
+    window.addEventListener('resize', adjustContactOptions);
+    adjustContactOptions();
+  </script>
+    
+
+
+  
+
+
+</body>
+</html>
