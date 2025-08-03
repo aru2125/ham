@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>Ham realstate</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  background-color: #f9f9f9;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #00427b;
+  color: white;
+}
+.logo {
+  font-size: 1.8em;
+  font-weight: bold;
+}
+nav ul {
+  display: flex;
+  gap: 20px;
+}
+nav ul li a {
+  color: white;
+  text-decoration: none;
+}
+.main-content {
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 40px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 24px rgba(0, 34, 68, 0.08);
+  border-left: 6px solid #f7931e;
+}
+h2, h3 {
+  color: #00427b;
+  margin-top: 30px;
+}
+ul {
+  margin: 15px 0 15px 25px;
+  padding-left: 0;
+}
+li {
+  margin-bottom: 10px;
+  list-style-type: disc;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #00427b;
+  color: white;
+  margin-top: 40px;
+}
+@media screen and (max-width: 768px) {
+  .main-content {
+    margin: 20px;
+    padding: 25px;
+  }
+}
+</style>
+
+</head>
+<body>
+  <header>
+    <div class="logo">HAM</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <div id="contact-support" style="display:inline-block; cursor:pointer;">
+            <a href="#" style="color:white; text-decoration:none;">Contact</a>
+            <div id="contact-options" style="display:none; position:fixed; left:50%; top:80px; transform:translateX(-50%); background:#fff; border:1px solid #ccc; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); padding:16px; z-index:1000; min-width:220px; max-width:90vw;">
+              <h3 style="margin-bottom:10px; font-size:1em; color:#00427b;">Contact via:</h3>
+              <button onclick="window.open('https://wa.me/+256709339723','_blank')" style="display:block; width:100%; margin-bottom:8px; padding:8px; border:none; background:#25D366; color:white; border-radius:5px; cursor:pointer;">WhatsApp</button>
+              <button onclick="window.location.href='mailto:hamrealstate@gmail.com'" style="display:block; width:100%; margin-bottom:8px; padding:8px; border:none; background:#0072c6; color:white; border-radius:5px; cursor:pointer;">Email</button>
+              <button onclick="window.location.href='tel:+256709339723'" style="display:block; width:100%; padding:8px; border:none; background:#ff8800; color:white; border-radius:5px; cursor:pointer;">Phone Number</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="main-content">
+    <h2>🏠 About HAM Real Estate</h2>
+    <p>
+      HAM Real Estate is a forward-thinking property brand committed to transforming how people experience home and investment.
+      We specialize in developing modern, accessible, and community-centered living spaces that blend style, security, and value.
+      With a strong emphasis on quality architecture, transparent service, and neighborhood upliftment,
+      HAM Real Estate isn’t just about buildings — it’s about creating lasting foundations for families, entrepreneurs, and dreamers alike.
+      Whether you're buying, renting, or investing, HAM is your trusted partner in finding the place you truly belong.
+    </p>
+    <h3>💡 Who We Are</h3>
+    <p>
+      HAM Real Estate is a dynamic property brand built on integrity, innovation, and neighborhood upliftment. Whether you're buying your first home,
+      seeking an investment, or looking for rental opportunities, we’re here to guide you every step of the way — with transparency, care, and deep local insight.
+    </p>
+    <h3>🏗️ What We Do</h3>
+    <ul>
+      <li>Develop residential and commercial spaces with lasting value</li>
+      <li>Champion architectural design that balances style and sustainability</li>
+      <li>Offer client-focused consultation and transparent property management</li>
+      <li>Connect buyers and sellers with smart, secure solutions</li>
+    </ul>
+    <h3>🌍 Our Vision</h3>
+    <p>
+      We aim to reshape the future of housing across Africa — starting with your neighborhood.
+      Through thoughtful design, ethical service, and a passion for community, HAM Real Estate is building more than properties.
+      We’re building legacies.
+    </p>
+  </div>
+
+  <footer>
+
+  <script>
+  const contactSupport = document.getElementById('contact-support');
+  const contactOptions = document.getElementById('contact-options');
+  contactSupport.addEventListener('click', function(e) {
+    if (e.target.tagName === 'A' || e.target === contactSupport) {
+      contactOptions.style.display = contactOptions.style.display === 'none' ? 'block' : 'none';
+    }
+  });
+  document.addEventListener('click', function(e) {
+    if (!contactSupport.contains(e.target)) {
+      contactOptions.style.display = 'none';
+    }
+  });
+  // Responsive adjustment for small screens
+  function adjustContactOptions() {
+    if (window.innerWidth < 500) {
+      contactOptions.style.minWidth = '90vw';
+      contactOptions.style.left = '5vw';
+      contactOptions.style.transform = 'none';
+    } else {
+      contactOptions.style.minWidth = '220px';
+      contactOptions.style.left = '50%';
+      contactOptions.style.transform = 'translateX(-50%)';
+    }
+  }
+  window.addEventListener('resize', adjustContactOptions);
+  adjustContactOptions();
+</script>
+    <p>&copy; 2025 HAM Real Estate. All rights reserved.</p>
+  </footer>
+</body>
+</html>
