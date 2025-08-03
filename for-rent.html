@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <title>Ham house rental</title>
+  <style>
+    header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #00427b;
+  color: white;
+}
+
+.logo {
+  font-size: 1.8em;
+  font-weight: bold;
+}
+nav ul {
+  display: flex;
+  gap: 20px;
+}
+nav ul li a {
+  color: white;
+  text-decoration: none;
+}
+/* this is nd css */
+#listings {
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+}
+#filters, #searchBox {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+}
+.listing-card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.listing-card img {
+  width: 100%;
+  border-radius: 4px;
+}
+.contact-btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: #25D366;
+  color: white;
+  padding: 10px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #00427b;
+  color: white;
+}
+  </style>
+</head>
+<body>
+   <header>
+    <div class="logo">HAM</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+<li>
+          <div id="contact-support-header" style="display:inline-block; cursor:pointer;">
+            <a href="#" style="color:white; text-decoration:none;">Contact</a>
+            <div id="contact-options-header" style="display:none; position:fixed; left:50%; top:80px; transform:translateX(-50%); background:#fff; border:1px solid #ccc; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); padding:16px; z-index:1000; min-width:220px; max-width:90vw;">
+              <h3 style="margin-bottom:10px; font-size:1em; color:#00427b;">Contact via:</h3>
+              <button onclick="window.open('https://wa.me/+256709339723','_blank')" style="display:block; width:100%; margin-bottom:8px; padding:8px; border:none; background:#25D366; color:white; border-radius:5px; cursor:pointer;">WhatsApp</button>
+              <button onclick="window.location.href='mailto:hamrealstate@gmail.com'" style="display:block; width:100%; margin-bottom:8px; padding:8px; border:none; background:#0072c6; color:white; border-radius:5px; cursor:pointer;">Email</button>
+              <button onclick="window.location.href='tel:+256709339723'" style="display:block; width:100%; padding:8px; border:none; background:#ff8800; color:white; border-radius:5px; cursor:pointer;">Phone Number</button>
+            </div>
+          </div>
+        </li>      </ul>
+    </nav>
+  </header>
+  <section id="listings">
+  <h2>Latest Properties For rent in Uganda</h2>
+  <input type="text" id="searchBox" placeholder="Search by location..." />
+  <div id="filters">
+    <select id="typeFilter">
+      <option value="">Property Type</option>
+      <option value="apartment">Apartment</option>
+      <option value="land">Land</option>
+      <option value="house">House</option>
+    </select>
+    <select id="priceFilter">
+      <option value="">Price Range</option>
+      <option value="low">Below UGX 100M</option>
+      <option value="medium">UGX 100M – 300M</option>
+      <option value="high">Above UGX 300M</option>
+    </select>
+  </div>
+  <div id="properties"></div>
+</section>
+
+<footer>
+    <p>&copy; 2025 HAM Real Estate. All rights reserved.</p>
+</footer>
+
+<script>
+    // Header contact dropdown
+    const contactSupportHeader = document.getElementById('contact-support-header');
+    const contactOptionsHeader = document.getElementById('contact-options-header');
+    contactSupportHeader.addEventListener('click', function(e) {
+      if (e.target.tagName === 'A' || e.target === contactSupportHeader) {
+        contactOptionsHeader.style.display = contactOptionsHeader.style.display === 'none' ? 'block' : 'none';
+      }
+    });
+    document.addEventListener('click', function(e) {
+      if (!contactSupportHeader.contains(e.target)) {
+        contactOptionsHeader.style.display = 'none';
+      }
+    });
+    // Responsive adjustment for small screens
+    function adjustContactOptions() {
+      if (window.innerWidth < 500) {
+        contactOptionsHeader.style.minWidth = '90vw';
+        contactOptionsHeader.style.left = '5vw';
+        contactOptionsHeader.style.transform = 'none';
+      } else {
+        contactOptionsHeader.style.minWidth = '220px';
+        contactOptionsHeader.style.left = '50%';
+        contactOptionsHeader.style.transform = 'translateX(-50%)';
+      }
+    }
+    window.addEventListener('resize', adjustContactOptions);
+    adjustContactOptions();
+
+    const listings = [
+  {
+    title: "3-Bedroom House in Entebbe",
+    price: 250000000,
+    location: "Entebbe",
+    type: "house",
+    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+    contact: "https://wa.me/256701234567"
+  },
+  {
+    title: "Land for Rent - Wakiso",
+    price: 75000000,
+    location: "Wakiso",
+    type: "land",
+    image: "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80",
+    contact: "https://wa.me/256701234567"
+  }
+];
+
+function renderListings() {
+  const container = document.getElementById("properties");
+  container.innerHTML = "";
+  listings.forEach(item => {
+    const card = `
+      <div class="listing-card">
+        <img src="${item.image}" alt="${item.title}" />
+        <h3>${item.title}</h3>
+        <p><strong>UGX ${item.price.toLocaleString()}</strong> – ${item.location}</p>
+        <a href="${item.contact}" class="contact-btn">📞 Contact via WhatsApp</a>
+      </div>
+    `;
+    container.innerHTML += card;
+  });
+}
+renderListings();
+</script>
+  
+</body>
+</html>
